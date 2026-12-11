@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front desk · Clinic Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f68'/%3E%3Cpath d='M4 17h6l3-7 5 13 3-6h7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/doctor.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#1f6f68"/>
+          <path class="beat" d="M4 17h6l3-7 5 13 3-6h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Clinic Queue
+      </a>
+      <nav class="nav">
+        <a class="active" href="/">Front desk</a>
+        <a href="/display" target="_blank" rel="noopener">Display screen</a>
+      </nav>
+      <div class="live" id="live" data-state="connecting"><span class="dot"></span><span>Connecting</span></div>
+    </header>
+
+    <main class="desk">
+      <section class="side">
+        <div class="card register">
+          <h1>Register patient</h1>
+          <p class="sub">A number is issued as soon as you save.</p>
+          <form id="register-form" novalidate>
+            <label class="field">
+              <span>Patient name</span>
+              <input name="patientName" autocomplete="off" placeholder="e.g. Meera Iyer" maxlength="60">
+              <small></small>
+            </label>
+            <label class="field">
+              <span>Mobile number</span>
+              <input name="mobile" inputmode="tel" autocomplete="off" placeholder="10 digit number" maxlength="16">
+              <small></small>
+            </label>
+            <button class="btn btn-primary" type="submit">Register and get number</button>
+          </form>
+        </div>
+
+        <div class="card stats">
+          <div class="stat waiting"><strong id="stat-waiting">0</strong><span>Waiting</span></div>
+          <div class="stat called"><strong id="stat-called">0</strong><span>Called</span></div>
+          <div class="stat"><strong id="stat-completed">0</strong><span>Completed</span></div>
+        </div>
+      </section>
+
+      <section class="card queue">
+        <div class="queue-head">
+          <h2>Appointments</h2>
+          <div id="tabs"></div>
+        </div>
+        <div id="list"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/doctor.js"></script>
+</body>
+</html>

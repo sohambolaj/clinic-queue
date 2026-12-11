@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Now calling · Clinic Queue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6f68'/%3E%3Cpath d='M4 17h6l3-7 5 13 3-6h7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/display.css">
+</head>
+<body class="display">
+  <header class="topbar">
+    <span class="brand">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#1f6f68"/>
+        <path class="beat" d="M4 17h6l3-7 5 13 3-6h7" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Clinic Queue
+    </span>
+    <span class="clock" id="clock"></span>
+    <button class="sound-toggle" id="sound" type="button">Sound off</button>
+    <div class="live" id="live" data-state="connecting"><span class="dot"></span><span>Connecting</span></div>
+  </header>
+
+  <main class="stage">
+    <section class="now">
+      <div>
+        <p class="eyebrow">Now calling</p>
+        <div id="now"></div>
+      </div>
+    </section>
+    <aside class="next" id="next"></aside>
+  </main>
+
+  <p class="sound-hint" id="sound-hint">Click anywhere to turn on sound</p>
+  <script type="module" src="/js/display.js"></script>
+</body>
+</html>
