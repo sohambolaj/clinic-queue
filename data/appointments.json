@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "appointmentNo": 1,
+    "patientName": "soham",
+    "mobile": "9999999999",
+    "status": "Called",
+    "registeredAt": "2026-12-11T20:13:07.274Z",
+    "calledAt": "2026-12-11T20:20:19.028Z"
+  }
+]
